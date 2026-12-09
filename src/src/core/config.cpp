@@ -126,12 +126,22 @@ void Config::_setupVersion(){
       saveValue(&store.screensaverPlayingBlank, false);
       break;
     case 4:
-      saveValue(&store.abuff, (uint16_t)(VS1053_CS==255?20:10));
+      saveValue(&store.abuff, (uint16_t)DEFAULT_ABUFF);
       saveValue(&store.telnet, true);
       saveValue(&store.watchdog, true);
       saveValue(&store.timeSyncInterval, (uint16_t)60);    //min
       saveValue(&store.timeSyncIntervalRTC, (uint16_t)24); //hours
       saveValue(&store.weatherSyncInterval, (uint16_t)30); // min
+      break;
+    case 5:
+      saveValue(&store.abuff, (uint16_t)DEFAULT_ABUFF);
+      break;
+    case 6:
+      saveValue(&store.abuff, (uint16_t)DEFAULT_ABUFF);
+      break;
+    case 7:
+      saveValue(&store.abuff, (uint16_t)DEFAULT_ABUFF);
+      break;
     default:
       break;
   }
@@ -475,7 +485,7 @@ void Config::resetSystem(const char *val, uint8_t clientId){
     saveValue(&store.audioinfo, false, false);
     saveValue(&store.vumeter, false, false);
     saveValue(&store.softapdelay, (uint8_t)0, false);
-    saveValue(&store.abuff, (uint16_t)(VS1053_CS==255?20:10), false);
+    saveValue(&store.abuff, (uint16_t)DEFAULT_ABUFF, false);
     saveValue(&store.telnet, true);
     saveValue(&store.watchdog, true);
     snprintf(store.mdnsname, MDNS_LENGTH, "yoradio-%x", (unsigned int)getChipId());
@@ -605,7 +615,7 @@ void Config::setDefaults() {
   store.screensaverPlayingEnabled = false;
   store.screensaverPlayingTimeout = 5;
   store.screensaverPlayingBlank = false;
-  store.abuff = VS1053_CS==255?20:10;
+  store.abuff = DEFAULT_ABUFF;
   store.telnet = true;
   store.watchdog = true;
   store.timeSyncInterval = 60;    //min
